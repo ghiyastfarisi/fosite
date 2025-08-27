@@ -14,6 +14,7 @@ import (
 
 	"github.com/ory/fosite"
 	enigma "github.com/ory/fosite/token/hmac"
+	"github.com/ory/fosite/xpass"
 )
 
 // DefaultDeviceStrategy implements the default device strategy
@@ -69,7 +70,7 @@ func (h *DefaultDeviceStrategy) GenerateDeviceCode(ctx context.Context) (string,
 		return "", "", err
 	}
 
-	return "ory_dc_" + token, sig, nil
+	return xpass.SymbolDeviceCode + token, sig, nil
 }
 
 // DeviceCodeSignature generates a device_code signature
@@ -88,7 +89,7 @@ func (h *DefaultDeviceStrategy) ValidateDeviceCode(ctx context.Context, r fosite
 		return errorsx.WithStack(fosite.ErrDeviceExpiredToken.WithHintf("Device code expired at '%s'.", exp))
 	}
 
-	return h.Enigma.Validate(ctx, strings.TrimPrefix(code, "ory_dc_"))
+	return h.Enigma.Validate(ctx, strings.TrimPrefix(code, xpass.SymbolDeviceCode))
 }
 
 // ShouldRateLimit is used to decide whether a request should be rate-limited

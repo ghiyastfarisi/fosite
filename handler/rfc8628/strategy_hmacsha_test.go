@@ -16,6 +16,7 @@ import (
 	"github.com/ory/fosite"
 	. "github.com/ory/fosite/handler/rfc8628"
 	"github.com/ory/fosite/token/hmac"
+	"github.com/ory/fosite/xpass"
 )
 
 var hmacshaStrategy = DefaultDeviceStrategy{
@@ -87,11 +88,11 @@ func TestHMACDeviceCode(t *testing.T) {
 			token, signature, err := hmacshaStrategy.GenerateDeviceCode(context.TODO())
 			assert.NoError(t, err)
 			assert.Equal(t, strings.Split(token, ".")[1], signature)
-			assert.Contains(t, token, "ory_dc_")
+			assert.Contains(t, token, xpass.SymbolDeviceCode)
 
 			for k, token := range []string{
 				token,
-				strings.TrimPrefix(token, "ory_dc_"),
+				strings.TrimPrefix(token, xpass.SymbolDeviceCode),
 			} {
 				t.Run(fmt.Sprintf("prefix=%v", k == 0), func(t *testing.T) {
 					err = hmacshaStrategy.ValidateDeviceCode(context.TODO(), c.r, token)

@@ -13,6 +13,7 @@ import (
 	gomock "go.uber.org/mock/gomock"
 
 	"github.com/ory/fosite/internal"
+	"github.com/ory/fosite/xpass"
 
 	"github.com/ory/fosite"
 	"github.com/ory/fosite/handler/rfc8628"
@@ -53,7 +54,7 @@ func Test_HandleDeviceEndpointRequest(t *testing.T) {
 	assert.NotEmpty(t, resp.GetDeviceCode())
 	assert.NotEmpty(t, resp.GetUserCode())
 	assert.Equal(t, len(resp.GetUserCode()), 8)
-	assert.Contains(t, resp.GetDeviceCode(), "ory_dc_")
+	assert.Contains(t, resp.GetDeviceCode(), xpass.SymbolDeviceCode)
 	assert.Contains(t, resp.GetDeviceCode(), ".")
 	assert.Equal(t, resp.GetVerificationURI(), "www.test.com")
 }
